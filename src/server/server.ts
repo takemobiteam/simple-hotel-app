@@ -77,6 +77,34 @@ export function createServer(): McpServer {
     },
   );
 
+  // App-only: hidden from the model, callable by the UI via app.callServerTool()
+  registerAppTool(
+    server,
+    "get-hotel-details",
+    {
+      title: "Get Hotel Details",
+      description: "Get full details for a single hotel by property ID.",
+      inputSchema: {
+        propertyId: z.string().describe("Property ID of the hotel"),
+      },
+      _meta: { ui: { resourceUri, visibility: ["app"] } },
+    },
+    async ({ propertyId }): Promise<CallToolResult> => {
+      const hotel = FAKE_HOTELS.find((h) => h.propertyId === propertyId);
+      if (!hotel) {
+        return {
+          isError: true,
+          content: [
+            { type: "text", text: `No hotel found with propertyId ${propertyId}` },
+          ],
+        };
+      }
+      return {
+        content: [{ type: "text", text: JSON.stringify(hotel) }],
+      };
+    },
+  );
+
   registerAppResource(
     server,
     resourceUri,
