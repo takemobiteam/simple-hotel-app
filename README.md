@@ -41,7 +41,7 @@ Click the Connect nav option > Add Server
 
 Connection type: HTTP
 
-URL: http://localhost:3040/mcp (check your mcp server url from the above step)
+URL: `http://localhost:3040/mcp` (check your mcp server url from the above step)
 
 No Authentication
 
